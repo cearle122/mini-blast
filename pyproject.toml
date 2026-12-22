@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-blast"
+version = "1.0.0"
+description = "A BLAST-like protein sequence search, evaluated against Smith-Waterman"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ethan Vu" }, { name = "Clive Earle" }]
+dependencies = ["biopython>=1.80"]
+
+[project.optional-dependencies]
+dev = ["matplotlib>=3.7", "pytest", "ruff"]
+
+[project.scripts]
+mini-blast = "mini_blast.__main__:main"
+
+[tool.setuptools]
+packages = ["mini_blast"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
